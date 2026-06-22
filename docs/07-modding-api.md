@@ -2,6 +2,9 @@
 
 The modding API is built on the external `org.legendofdragoon:mod-loader` library and wired into the engine via `legend/game/modding/`. It has three pillars: **Events**, **Registries**, and **ModManager**.
 
+**Mod-Loader source:** https://github.com/Legend-of-Dragoon-Modding/Mod-Loader
+**Community mods and tools:** see [15-community-and-ecosystem.md](15-community-and-ecosystem.md)
+
 ---
 
 ## ModManager (`GameEngine.MODS`)
