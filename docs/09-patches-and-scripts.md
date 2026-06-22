@@ -75,6 +75,8 @@ entry0:
   yield;
 ```
 
+For a full breakdown of the binary format, opcode table, patch pipeline internals, and FateCompiler, see **[14-script-recompiler.md](14-script-recompiler.md)**.
+
 ---
 
 ## Script Patching System
