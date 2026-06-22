@@ -95,3 +95,5 @@ Main.main()
 - **[11-setup-guide.md](11-setup-guide.md)** — full dev environment setup (JDK, IntelliJ, ISOs, platform notes)
 - **[12-controls.md](12-controls.md)** — default keyboard and gamepad bindings for all game contexts
 - **[13-localisation.md](13-localisation.md)** — how to add new languages (font atlas, lang files, dialogue patches, text layout)
+- **[14-script-recompiler.md](14-script-recompiler.md)** — binary format, disassembler, patch pipeline, assembler, FateCompiler, MetaManager
+- **[15-community-and-ecosystem.md](15-community-and-ecosystem.md)** — GitHub org, current mods, install instructions, community links, contributing
