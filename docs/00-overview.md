@@ -73,12 +73,20 @@ When running from source in IntelliJ, the crash log and about screen show `3.0.0
 Main.main()
   └─ GameEngine.start()
        ├─ Initialize hardware emulation (GPU, SPU, GTE, Audio)
-       ├─ Initialize platform (SDL2 window, input)
-       ├─ Unpack ISO assets (first run or version change)
-       ├─ Load mods (CoreMod + LodMod + any user mods)
-       ├─ Register all content into registries
-       └─ Enter state machine → Title Screen → Game
+       ├─ Initialize platform (SDL3 window, input)
+       ├─ bootMods() — registries, input bindings, events
+       ├─ RENDERER.run() [blocks]
+       │    └─ loadGfx() [GL ready] → renderIntro() [logos + asset extraction]
+       │         └─ transitionToGame()
+       │              └─ Fmv.playCurrentFmv(0, TITLE)
+       │                   └─ EngineStates.loadGameStateOverlay(Ttle)
+       │                        └─ Ttle.tick() [title screen state machine]
+       │                             ├─ New Game  → NewCampaignScreen → transitionToNewCampaign()
+       │                             └─ Load Game → CampaignSelectionScreen → transitionToLoadedGame()
+       └─ (RENDERER.run returns) → cleanup
 ```
+
+See **[16-boot-flow.md](16-boot-flow.md)** for the full detailed walkthrough.
 
 ## Where to Go Next
 
@@ -97,3 +105,4 @@ Main.main()
 - **[13-localisation.md](13-localisation.md)** — how to add new languages (font atlas, lang files, dialogue patches, text layout)
 - **[14-script-recompiler.md](14-script-recompiler.md)** — binary format, disassembler, patch pipeline, assembler, FateCompiler, MetaManager
 - **[15-community-and-ecosystem.md](15-community-and-ecosystem.md)** — GitHub org, current mods, install instructions, community links, contributing
+- **[16-boot-flow.md](16-boot-flow.md)** — full startup sequence: `main()` → intro screen → FMV → title screen state machine → New Game / Load Game
