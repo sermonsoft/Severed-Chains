@@ -56,3 +56,5 @@ gradle-app.setting
 
 # JDK files
 /jdk*
+local.properties
+.idea/caches/
